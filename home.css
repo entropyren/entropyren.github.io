@@ -35,9 +35,8 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
 
 .record-face {
+  --label-size: 50%;
   position: absolute;
-
-  /* 对齐当前 record.jpg 里的唱片，露出原图的透明外缘 */
   left: 47.4%;
   top: 48.7%;
   width: 87%;
@@ -45,36 +44,30 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
-
-  background-color: #c3cbcb;
-  background-image:
-    /* 中心孔和中心标签的细圆边 */
-    radial-gradient(circle closest-side,
-      #fafafa 0 2.3%,
-      #a3aaaa 2.5%,
-      transparent 3% 29%,
-      rgb(225 232 232 / 35%) 29.4%,
-      transparent 30%),
-    /* 均匀的半透明胶层，让照片颜色稍微柔和一些 */
-    linear-gradient(rgb(220 228 228 / 13%), rgb(220 228 228 / 13%)),
-    url("asset/0/0.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-color: var(--vinyl-color, #617f80);
+  background-image: repeating-radial-gradient(circle closest-side,
+    transparent 0 7%, rgb(0 0 0 / 5%) 7.2%, transparent 7.6% 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 36%);
 }
 
-/* 只在中心标签以外添加很淡的同心唱纹 */
-.record-face::after {
+.record-face::before, .record-face::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: repeating-radial-gradient(
-    circle closest-side,
-    transparent 0 2px,
-    rgb(20 33 35 / 9%) 2px 3px
-  );
-  mask-image: radial-gradient(
-    circle closest-side, transparent 30%, black 31%
-  );
+  margin: auto;
+  height: var(--label-size);
+  width: var(--label-size);
+  border-radius: 50%;
+}
+
+.record-face::before {
+  background: var(--vinyl-color, #617f80) url("asset/0/0.jpg") center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 30%);
+}
+
+.record-face::after {
+  width: 2.1%;
+  height: 2.1%;
+  background: #faf9f6;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 16%);
 }

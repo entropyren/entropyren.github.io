@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>博客 · entropyren</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f4;
+      --ink: #302d29;
+      --muted: #625e57;
+      --rule: #d9d5cd;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0 auto;
+      max-width: 64rem;
+      padding: 0 clamp(1.25rem, 5vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+    }
+    header, footer, nav { display: flex; align-items: center; gap: 1.25rem; }
+    header, footer { justify-content: space-between; padding: 1.25rem 0; }
+    header { border-bottom: 1px solid var(--rule); }
+    footer { margin-top: auto; border-top: 1px solid var(--rule); }
+    nav, footer, article > a:first-child {
+      font: .875rem/1.6 system-ui, sans-serif;
+      color: var(--muted);
+    }
+    a { color: inherit; text-underline-offset: .25em; }
+    header a, footer a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .brand { font: italic 600 1.5rem/1.3 Georgia, serif; }
+    article {
+      max-width: 40rem;
+      margin: clamp(2.5rem, 7vw, 6rem) auto;
+      font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      margin: .55em 0 .9em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    p { margin: 0 0 1em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html">entropyren</a>
+    <nav aria-label="主导航">
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#blog">博客</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <a href="../index.html#blog">返回博客</a>
+
+      <!-- ① 标题：替换下面一行的文字。 -->
+      <h1>测试</h1>
+
+      <!-- ② 正文：每段写在一对 <p> 和 </p> 之间。需要更多段落就复制一行。 -->
+      <p>你好。</p>
+      <p>这是测试。</p>
+
+    </article>
+  </main>
+
+  <footer>
+    <span>entropyren</span>
+    <a href="https://github.com/entropyren">GitHub</a>
+  </footer>
+  <script>
+    // 浏览器标签页自动使用文章标题。
+    document.title = document.querySelector("article h1").textContent.trim() + " · entropyren";
+  </script>
+</body>
+</html>

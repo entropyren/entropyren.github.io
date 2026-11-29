@@ -1,32 +1,28 @@
 "use strict";
 
+const archives = { blog: "blog/0", projects: "projects" };
+
 async function updateHomeEntries() {
-  const response = await fetch("home-entries.json", { cache: "no-cache" });
-  if (!response.ok) throw new Error("无法读取首页目录");
-  const paths = await response.json();
-  for (const folder of ["projects", "blog"]) {
-    const section = document.getElementById(folder);
+  for (const [id, folder] of Object.entries(archives)) {
+    const section = document.getElementById(id);
     const heading = section.querySelector("h2");
-    const links = [];
-    for (const path of paths) {
-      const match = /^\/(projects|blog)\/([^/]+)\.html$/i.exec(path);
-      if (!match || match[1] !== folder) continue;
-      const link = document.createElement("a");
-      link.href = folder + "/" + encodeURIComponent(match[2] + path.slice(-5));
-      link.textContent = match[2];
-      link.style.display = "block";
-      links.push(link);
-    }
-    const title = heading.textContent;
-    if (links.length) {
-      const first = document.createElement("a");
-      first.href = links[0].href;
-      first.textContent = title;
-      heading.replaceChildren(first);
-    } else {
-      heading.textContent = title;
-    }
-    section.replaceChildren(heading, ...links);
+    const archive = document.createElement("a");
+    archive.href = "https://github.com/entropyren/entropyren.github.io/tree/main/" + folder;
+    archive.textContent = heading.textContent;
+    heading.replaceChildren(archive);
+    section.replaceChildren(heading);
+  }
+
+  const response = await fetch("latest-home.json", { cache: "no-cache" });
+  if (!response.ok) throw new Error("无法加载最新作品目录");
+  const entries = await response.json();
+  for (const id of Object.keys(archives)) {
+    const path = entries[id];
+    if (!path) continue;
+    const link = document.createElement("a");
+    link.href = path.split("/").map(encodeURIComponent).join("/");
+    link.textContent = path.split("/").pop().replace(/\.html$/i, "");
+    document.getElementById(id).append(link);
   }
 }
 updateHomeEntries().catch(error => console.warn("首页目录加载失败", error));

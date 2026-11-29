@@ -1,4 +1,5 @@
 """Preview the homepage locally with the same music directory as GitHub Pages."""
+from _latest_entries import latest_entries
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 class Preview(SimpleHTTPRequestHandler):
     def do_GET(self):
         endpoint = urlsplit(self.path).path
+        if endpoint == "/latest-home.json":
+            return self.send_json(latest_entries())
         if endpoint == "/home-entries.json":
             paths = sorted("/" + p.relative_to(ROOT).as_posix()
                            for folder in ("projects", "blog")

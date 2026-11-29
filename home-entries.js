@@ -1,6 +1,6 @@
 "use strict";
 
-const archives = { blog: "blog/0", projects: "projects" };
+const archives = { blog: "blog/0", projects: "powerautomate-outlook" };
 
 async function updateHomeEntries() {
   for (const [id, folder] of Object.entries(archives)) {

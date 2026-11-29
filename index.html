@@ -1,30 +1,31 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>entropyren · 项目与博客</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entropy · 项目与博客</title>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
+  <script defer src="home-entries.js"></script>
 </head>
 <body>
-<header>
-<a class="brand" href="index.html">entropyren</a>
-<nav aria-label="主导航"><a href="index.html#projects">项目</a><a href="index.html#blog">博客</a></nav>
-</header>
-<main>
-<section class="hero">
-<div><h1>entropyren</h1><p>做过的项目，写下的想法。</p></div>
-<div class="art" aria-hidden="true"></div>
-</section>
-<div class="columns">
-<section id="projects"><h2>项目</h2>
-<div class="entry"><a href="site.html">这个个人网站</a><p>从一张首页开始，用 HTML 和 CSS 搭一个自己的写作空间。</p></div>
-</section>
-<section id="blog"><h2>博客</h2>
-<div class="entry"><a href="first-page.html">一张首页是怎样组成的？</a><p>示例文章 · 建站笔记</p></div>
-</section>
-</div>
-</main>
-<footer><span>entropyren</span><a href="https://github.com/entropyren">GitHub</a></footer>
+  <main>
+    <h1 lang="en"><em>Entropy</em><span class="date">in <time id="today"></time></span></h1>
+    <button id="record" type="button" disabled aria-label="暂无音乐" aria-pressed="false" title="暂无音乐">
+      <img src="asset/0/record.jpg" alt="" width="887" height="887">
+      <span class="record-face" aria-hidden="true"></span>
+    </button>
+    <div class="entries">
+      <section id="projects">
+        <h2 lang="en"><a href="site.html">Project</a></h2>
+        <a href="site.html">这个个人网站</a>
+      </section>
+      <section id="blog">
+        <h2 lang="en"><a href="first-page.html">Blog</a></h2>
+        <a href="first-page.html">一张首页是怎样组成的？</a>
+      </section>
+    </div>
+  </main>
+  <audio id="audio" preload="none"></audio>
 </body>
 </html>

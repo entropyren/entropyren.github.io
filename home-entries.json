@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+{%- assign files = site.static_files | sort: 'path' -%}
+{%- assign first_entry = true -%}
+{%- for file in files -%}
+  {%- assign blog_path = '/blog/' | append: file.name -%}
+  {%- assign project_path = '/projects/' | append: file.name -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if extension == '.html' -%}
+    {%- if file.path == blog_path or file.path == project_path -%}
+      {%- unless first_entry -%},{%- endunless -%}
+      {{- file.path | jsonify -}}
+      {%- assign first_entry = false -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]

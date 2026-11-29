@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #111; background: #fff; }
+main {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  font-size: clamp(16px, 2.24vw, 36px);
+}
+h1, .entries { margin: 0; padding-left: 13.2%; }
+h1 { padding-top: 9%; font-size: 2em; line-height: 1.12; }
+h1 em, h2 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; }
+.date { display: block; padding-left: 14%; margin-top: .08em; font: 400 .96em/1.18 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+#record { grid-area: 1 / 2 / 3 / 3; align-self: start; background: white; border: 0; padding: 0; cursor: pointer; }
+#record:disabled { cursor: default; }
+#record img { display: block; width: 100%; height: auto; }
+.entries { align-self: end; padding-bottom: 11.6%; display: grid; gap: 1.82em; }
+h2 { width: fit-content; margin: 0 0 .27em; font-size: 1.36em; line-height: 1.18; border-bottom: 1px solid; }
+a { color: inherit; text-decoration: none; }
+section > a { font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif; letter-spacing: .035em; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid #486275; outline-offset: 3px; }
+#record:focus-visible { outline-offset: -4px; }
+@media (max-width: 620px) {
+  main { grid-template-columns: 1fr; padding: 8vw; font-size: 18px; }
+  h1, .entries { padding: 0; }
+  .date { padding-left: 1em; font-size: .85em; }
+  #record { grid-area: auto; width: min(100%, 380px); justify-self: center; margin: 1rem 0; }
+  .entries { gap: 1.5em; }
+}
+
+#record {
+  position: relative;
+}
+
+.record-face {
+  position: absolute;
+
+  /* 对齐当前 record.jpg 里的唱片，露出原图的透明外缘 */
+  left: 47.4%;
+  top: 48.7%;
+  width: 87%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+
+  background-color: #c3cbcb;
+  background-image:
+    /* 中心孔和中心标签的细圆边 */
+    radial-gradient(circle closest-side,
+      #fafafa 0 2.3%,
+      #a3aaaa 2.5%,
+      transparent 3% 29%,
+      rgb(225 232 232 / 35%) 29.4%,
+      transparent 30%),
+    /* 均匀的半透明胶层，让照片颜色稍微柔和一些 */
+    linear-gradient(rgb(220 228 228 / 13%), rgb(220 228 228 / 13%)),
+    url("asset/0/0.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* 只在中心标签以外添加很淡的同心唱纹 */
+.record-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    transparent 0 2px,
+    rgb(20 33 35 / 9%) 2px 3px
+  );
+  mask-image: radial-gradient(
+    circle closest-side, transparent 30%, black 31%
+  );
+}

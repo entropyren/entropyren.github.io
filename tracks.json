@@ -1,0 +1,16 @@
+---
+layout: null
+---
+[
+{%- assign tracks = site.static_files | sort: 'path' -%}
+{%- assign first_track = true -%}
+{%- for track in tracks -%}
+  {%- assign music_path = '/asset/0/music/' | append: track.name -%}
+  {%- assign ext = track.extname | downcase -%}
+  {%- if track.path == music_path and ext == '.mp3' -%}
+    {%- unless first_track -%},{%- endunless -%}
+    {{- track.name | jsonify -}}
+    {%- assign first_track = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]
